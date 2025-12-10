@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Library — Room Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Library — Room Monitor</h1>
+    <div id="ready" class="muted">Connecting...</div>
+
+    <div class="card grid">
+      <div class="big card">
+        <div class="kv">Room status</div>
+        <div id="room" style="display:flex; gap:18px; margin-top:12px;">
+          <div><div class="value" id="temp">—</div><div class="kv">Temperature (°C)</div></div>
+          <div><div class="value" id="ldr">—</div><div class="kv">LDR value</div></div>
+          <div><div class="value" id="fan">—</div><div class="kv">Mini Fan</div></div>
+          <div><div class="value" id="led">—</div><div class="kv">LED</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kv">Manual LED Control</div>
+        <button id="ledOn" class="btn">Turn ON</button>
+        <button id="ledOff" class="btn red">Turn OFF</button>
+        <button id="ledAuto" class="btn mutedBtn">Set AUTO (LDR)</button>
+      </div>
+
+      <div class="card">
+        <div class="kv">Realtime DB status</div>
+        <div id="db-status" class="value">—</div>
+        <div class="small muted" id="db-info"></div>
+      </div>
+
+      <div class="card big">
+        <div class="kv">Last registration results</div>
+        <table id="records-table">
+          <thead>
+            <tr><th>User Name</th><th>Book Title</th><th>Timestamp</th></tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
